@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mohammed Faizan — Full-Stack AI Engineer, Founding Engineer, and AI Product Builder." />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Mohammed Faizan | Full-Stack AI Engineer</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1728;
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface-strong: rgba(255, 255, 255, 0.085);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fb;
+      --muted: #a8b2c3;
+      --accent: #6ae4c2;
+      --accent-2: #8aa7ff;
+      --warning: #ffd479;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(106, 228, 194, 0.12), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(138, 167, 255, 0.12), transparent 24%),
+        linear-gradient(180deg, #07111f 0%, #0b1322 45%, #07111f 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 17, 31, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #07111f;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 30px rgba(106, 228, 194, 0.22);
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      gap: 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 750;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: #07111f;
+      background: linear-gradient(135deg, var(--accent), #8fe8d2);
+      box-shadow: 0 14px 38px rgba(106, 228, 194, 0.18);
+    }
+
+    .button-secondary {
+      color: var(--text);
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .hero {
+      padding: 98px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.7fr);
+      gap: 54px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #c8fff0;
+      background: rgba(106, 228, 194, 0.09);
+      border: 1px solid rgba(106, 228, 194, 0.22);
+      font-size: 0.86rem;
+      font-weight: 750;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 18px var(--accent);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 24px;
+      font-size: clamp(3rem, 7vw, 6.3rem);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+    }
+
+    .gradient-text {
+      display: block;
+      color: transparent;
+      background: linear-gradient(110deg, var(--accent) 10%, #d9fef5 50%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      color: #c4ccda;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .profile-card {
+      position: relative;
+      padding: 28px;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.035));
+      box-shadow: var(--shadow);
+    }
+
+    .profile-card::after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      right: -80px;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(106, 228, 194, 0.18), transparent 67%);
+    }
+
+    .avatar {
+      width: 112px;
+      aspect-ratio: 1;
+      border-radius: 30px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      color: #07111f;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-size: 2.25rem;
+      font-weight: 900;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.24);
+    }
+
+    .profile-card h2 {
+      margin-bottom: 6px;
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+    }
+
+    .role {
+      margin-bottom: 22px;
+      color: var(--muted);
+    }
+
+    .quick-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .quick-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #d6dce6;
+    }
+
+    .quick-list svg {
+      flex: 0 0 auto;
+      width: 18px;
+      margin-top: 3px;
+      color: var(--accent);
+    }
+
+    .section {
+      padding: 78px 0;
+    }
+
+    .section-heading {
+      max-width: 800px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .section h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2rem, 5vw, 3.7rem);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 720px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .metric {
+      min-height: 180px;
+      padding: 26px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .metric-value {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      line-height: 1;
+      font-weight: 850;
+      letter-spacing: -0.05em;
+    }
+
+    .metric-label {
+      color: var(--muted);
+    }
+
+    .story-grid,
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      position: relative;
+      padding: 30px;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .card:hover {
+      background: var(--surface-strong);
+    }
+
+    .card-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      aspect-ratio: 1;
+      margin-bottom: 22px;
+      border-radius: 13px;
+      color: #07111f;
+      background: var(--accent);
+      font-weight: 900;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.38rem;
+      letter-spacing: -0.025em;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .story-card-large {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 34px;
+      align-items: center;
+      background:
+        linear-gradient(135deg, rgba(106, 228, 194, 0.08), rgba(138, 167, 255, 0.04));
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      padding-left: 26px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(var(--accent), rgba(138, 167, 255, 0.6));
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(106, 228, 194, 0.12);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .timeline-item span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #dce3ed;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.93rem;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+      gap: 28px;
+      padding: 34px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03));
+      box-shadow: var(--shadow);
+    }
+
+    .project + .project {
+      margin-top: 24px;
+    }
+
+    .project-label {
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: 18px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: #07111f;
+      background: var(--warning);
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .project h3 {
+      margin-bottom: 12px;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -0.04em;
+    }
+
+    .project p {
+      color: var(--muted);
+    }
+
+    .project-list {
+      display: grid;
+      gap: 13px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-list li {
+      position: relative;
+      padding-left: 22px;
+      color: #dbe1ea;
+    }
+
+    .project-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.67em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .project-panel {
+      min-height: 280px;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background:
+        linear-gradient(160deg, rgba(106, 228, 194, 0.11), rgba(138, 167, 255, 0.09)),
+        #0a1424;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .project-stat {
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 17, 31, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .project-stat strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.7rem;
+      letter-spacing: -0.04em;
+    }
+
+    .project-stat span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .confidential {
+      margin-top: auto;
+      padding-top: 22px;
+      color: #d7ddec;
+      font-size: 0.94rem;
+    }
+
+    .quote {
+      padding: 42px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(106, 228, 194, 0.25);
+      background:
+        radial-gradient(circle at 90% 10%, rgba(106, 228, 194, 0.15), transparent 28%),
+        rgba(255, 255, 255, 0.055);
+    }
+
+    .quote-mark {
+      color: var(--accent);
+      font-size: 4rem;
+      line-height: 0.7;
+      font-weight: 900;
+    }
+
+    .quote blockquote {
+      margin: 20px 0 16px;
+      max-width: 900px;
+      font-size: clamp(1.45rem, 3.4vw, 2.4rem);
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+      font-weight: 750;
+    }
+
+    .quote cite {
+      color: var(--muted);
+      font-style: normal;
+    }
+
+    .cta {
+      padding: 82px 0 100px;
+    }
+
+    .cta-box {
+      padding: clamp(34px, 6vw, 72px);
+      border-radius: 34px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(106, 228, 194, 0.17), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(138, 167, 255, 0.17), transparent 28%),
+        rgba(255, 255, 255, 0.055);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      margin-bottom: 16px;
+      font-size: clamp(2.2rem, 6vw, 4.8rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .cta-box p {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .footer {
+      padding: 26px 0 34px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .socials {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .socials a:hover {
+      color: var(--text);
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .js .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .project,
+      .story-card-large {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .profile-card {
+        max-width: 620px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 68px;
+      }
+
+      .metrics,
+      .story-grid,
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card-large {
+        grid-column: span 1;
+      }
+
+      .section,
+      .cta {
+        padding-top: 58px;
+        padding-bottom: 58px;
+      }
+
+      .project,
+      .quote,
+      .profile-card {
+        padding: 24px;
+      }
+
+      .hero-actions .button,
+      .cta-box .button {
+        width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      .nav,
+      .hero-actions,
+      .cta,
+      .footer {
+        display: none !important;
+      }
+
+      body {
+        color: #111;
+        background: #fff;
+      }
+
+      .card,
+      .metric,
+      .profile-card,
+      .project,
+      .quote {
+        box-shadow: none;
+        border-color: #d8d8d8;
+        background: #fff;
+      }
+
+      .muted,
+      .section-intro,
+      .metric-label,
+      .card p,
+      .project p,
+      .timeline-item span,
+      .role,
+      .hero-copy,
+      .hero-meta,
+      .footer {
+        color: #444;
+      }
+
+      .gradient-text {
+        color: #111;
+        background: none;
+        -webkit-text-fill-color: initial;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <span class="brand-mark">MF</span>
+        <span>Mohammed Faizan</span>
+      </a>
+      <div class="nav-links">
+        <a href="#story">Story</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#work">Selected Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="button button-secondary" href="mailto:mohdfaizanashfaq@gmail.com">Let’s talk</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Open to the right opportunity</div>
+          <h1>
+            I build products that
+            <span class="gradient-text">move companies forward.</span>
+          </h1>
+          <p class="hero-copy">
+            Full-Stack AI Engineer, Founding Engineer, and AI Product Builder who can take an idea from unclear requirements to a reliable production system—without constant supervision or hand-holding.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="mailto:mohdfaizanashfaq@gmail.com?subject=Opportunity%20for%20Mohammed%20Faizan">Discuss an opportunity</a>
+            <a class="button button-secondary" href="https://knacktor.vercel.app/" target="_blank" rel="noopener noreferrer">View Knacktor</a>
+            <a class="button button-secondary" href="https://github.com/iamrealfaizan" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Based in:</strong> India</span>
+            <span><strong>Preference:</strong> Remote</span>
+            <span><strong>Relocation:</strong> Open for the right offer</span>
+          </div>
+        </div>
+
+        <aside class="profile-card reveal" aria-label="Profile summary">
+          <div class="avatar" aria-hidden="true">MF</div>
+          <h2>Mohammed Faizan</h2>
+          <p class="role">Full-Stack AI Engineer · Team Lead · Product Builder</p>
+          <ul class="quick-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Reports directly to the founder and manages five AI engineers.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Joined as employee #6 and helped grow the company to 30 people.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Owns product architecture, AI workflows, delivery, and client communication.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Known internally as the “fire extinguisher” for high-pressure situations.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="proof-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-kicker">Proof, not adjectives</div>
+          <h2 id="proof-title">I create leverage across engineering, product, and execution.</h2>
+          <p class="section-intro">The strongest evidence is the work: company growth, measurable automation, production AI systems, and products shipped end to end.</p>
+        </div>
+        <div class="metrics">
+          <article class="metric reveal">
+            <span class="metric-value">6 → 30</span>
+            <span class="metric-label">Joined as the 6th employee and grew with the company to a 30-person team.</span>
+          </article>
+          <article class="metric reveal">
+            <span class="metric-value">5</span>
+            <span class="metric-label">AI engineers currently managed and mentored.</span>
+          </article>
+          <article class="metric reveal">
+            <span class="metric-value">~95%</span>
+            <span class="metric-label">Manual processing time reduced through LLM-powered document workflows.</span>
+          </article>
+          <article class="metric reveal">
+            <span class="metric-value">100+</span>
+            <span class="metric-label">DSA problems being turned into visual, line-by-line learning experiences.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="story" aria-labelledby="story-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-kicker">My startup journey</div>
+          <h2 id="story-title">From freelancer to founder-facing technical leader.</h2>
+          <p class="section-intro">I learned by operating inside real ambiguity—where customers, products, systems, and processes had to be created, not inherited.</p>
+        </div>
+
+        <div class="story-grid">
+          <article class="card story-card-large reveal">
+            <div>
+              <div class="card-number">01</div>
+              <h3>I joined before the playbook existed.</h3>
+              <p>Adaptive AI Ventures had a product direction, but no customers, no clients, and no established engineering systems. I started with model research and fine-tuning, then progressively took ownership across the full delivery lifecycle.</p>
+            </div>
+            <div class="timeline" aria-label="Career progression">
+              <div class="timeline-item">
+                <strong>Freelance Web Developer</strong>
+                <span>Built client-facing web solutions independently.</span>
+              </div>
+              <div class="timeline-item">
+                <strong>AI Engineer</strong>
+                <span>RAG, document intelligence, LLM workflows, cloud deployment, and production systems.</span>
+              </div>
+              <div class="timeline-item">
+                <strong>Team Lead – Software Engineering</strong>
+                <span>Architecture, team management, client delivery, product thinking, and execution under pressure.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-number">02</div>
+            <h3>Founder-level ownership</h3>
+            <p>I report directly to the founder, manage a team, support client calls, estimate projects, design architectures, review delivery quality, and step in when a project needs momentum.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-number">03</div>
+            <h3>Business-aware engineering</h3>
+            <p>I do not stop at implementation. I clarify the real requirement, challenge unnecessary complexity, reduce delivery and operating costs, and optimize for the product and company outcome.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-kicker">What I can own</div>
+          <h2 id="capabilities-title">One person who can connect the entire product lifecycle.</h2>
+          <p class="section-intro">Useful in companies that value versatile product builders who can move from customer problem to system architecture to production delivery.</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="card reveal">
+            <h3>Product & client discovery</h3>
+            <p>Client communication, requirement gathering, project estimation, demos, product opportunities, and turning vague requests into clear technical execution.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Full-stack product engineering</h3>
+            <p>Frontend architecture, backend services, databases, authentication, payment systems, admin tools, analytics, and production deployment.</p>
+          </article>
+          <article class="card reveal">
+            <h3>AI systems that survive production</h3>
+            <p>RAG, document intelligence, LLM pipelines, prompt engineering, evaluation, observability, validation, caching, and reliability design.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Architecture & delivery leadership</h3>
+            <p>Multi-tenant systems, idempotent services, concurrency, CI/CD, Docker, Kubernetes, cloud infrastructure, code reviews, mentorship, and delivery ownership.</p>
+          </article>
+        </div>
+
+        <div class="pill-grid reveal" style="margin-top: 26px;">
+          <span class="pill">Python</span>
+          <span class="pill">TypeScript</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Next.js</span>
+          <span class="pill">Node.js</span>
+          <span class="pill">FastAPI</span>
+          <span class="pill">LangChain</span>
+          <span class="pill">MongoDB</span>
+          <span class="pill">SQL</span>
+          <span class="pill">Pinecone</span>
+          <span class="pill">OpenAI</span>
+          <span class="pill">Gemini</span>
+          <span class="pill">Llama</span>
+          <span class="pill">Mistral</span>
+          <span class="pill">Docker</span>
+          <span class="pill">Kubernetes</span>
+          <span class="pill">GCP</span>
+          <span class="pill">AWS</span>
+          <span class="pill">Stripe</span>
+          <span class="pill">Playwright</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-kicker">Selected work</div>
+          <h2 id="work-title">Products and systems built from scratch.</h2>
+          <p class="section-intro">A mix of public products, confidential SaaS work, and production AI capabilities delivered for real business use.</p>
+        </div>
+
+        <article class="project reveal">
+          <div>
+            <span class="project-label">Live product</span>
+            <h3>Knacktor</h3>
+            <p>A visual DSA learning platform where real executed Python drives animated, line-by-line algorithm visualizations.</p>
+            <ul class="project-list">
+              <li>Built the product solo from concept to a live pilot.</li>
+              <li>Created a simulation engine that synchronizes executed code, variables, visual state, and complexity counters.</li>
+              <li>Designed a data-driven content pipeline that scales problem creation without building new UI for every problem.</li>
+              <li>Added validation gates to prevent misleading algorithm visualizations.</li>
+            </ul>
+            <div class="hero-actions" style="margin-top: 26px;">
+              <a class="button button-primary" href="https://knacktor.vercel.app/" target="_blank" rel="noopener noreferrer">Open Knacktor</a>
+              <a class="button button-secondary" href="https://github.com/iamrealfaizan" target="_blank" rel="noopener noreferrer">View GitHub</a>
+            </div>
+          </div>
+          <div class="project-panel">
+            <div class="project-stat-grid">
+              <div class="project-stat"><strong>20</strong><span>Pilot users</span></div>
+              <div class="project-stat"><strong>100+</strong><span>Problems and growing</span></div>
+              <div class="project-stat"><strong>Solo</strong><span>Product ownership</span></div>
+              <div class="project-stat"><strong>Live</strong><span>Public beta</span></div>
+            </div>
+            <p class="confidential">Built to make algorithm learning concrete, interactive, and easier for beginners to understand.</p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div>
+            <span class="project-label">Confidential AI SaaS</span>
+            <h3>AI Resume Optimization Platform</h3>
+            <p>A multi-stage AI SaaS that transforms generic resumes into job-specific, ATS-ready applications while preserving the user’s real experience.</p>
+            <ul class="project-list">
+              <li>Architected extraction, deterministic scoring, gap analysis, evidence gathering, and optimization as separate stages.</li>
+              <li>Added hallucination prevention, prompt-injection protection, schema validation, and evaluation checks.</li>
+              <li>Built the complete SaaS stack: authentication, Stripe billing, quotas, credits, admin tools, observability, and PDF export.</li>
+              <li>Reduced spend through input fingerprinting, caching, regeneration limits, and tracked model cost.</li>
+            </ul>
+          </div>
+          <div class="project-panel">
+            <div class="project-stat-grid">
+              <div class="project-stat"><strong>End-to-end</strong><span>Solo delivery</span></div>
+              <div class="project-stat"><strong>Beta</strong><span>Near launch</span></div>
+              <div class="project-stat"><strong>Safe</strong><span>Truth-preserving design</span></div>
+              <div class="project-stat"><strong>Measured</strong><span>AI evals & observability</span></div>
+            </div>
+            <p class="confidential">The client and live product link are confidential under NDA. Screenshots and a private walkthrough can be shared during the interview process where permitted.</p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div>
+            <span class="project-label">Production AI capability</span>
+            <h3>Document Digitization & Intelligence</h3>
+            <p>A document-processing system that converts large volumes of unstructured material into usable digital data with AI-assisted extraction and validation.</p>
+            <ul class="project-list">
+              <li>Built the workflow as a reusable capability and a key differentiator for the company.</li>
+              <li>Combined OCR, retrieval, LLM processing, structured extraction, and output validation.</li>
+              <li>Reduced manual processing time by approximately 95%.</li>
+              <li>Supported the digitization of thousands of documents with negligible turnaround time compared with the previous manual process.</li>
+            </ul>
+          </div>
+          <div class="project-panel">
+            <div class="project-stat-grid">
+              <div class="project-stat"><strong>~95%</strong><span>Manual time reduced</span></div>
+              <div class="project-stat"><strong>1000s</strong><span>Documents digitized</span></div>
+              <div class="project-stat"><strong>Reusable</strong><span>Product capability</span></div>
+              <div class="project-stat"><strong>AI + rules</strong><span>Validated outputs</span></div>
+            </div>
+            <p class="confidential">Designed for business impact, not just model demonstration: faster operations, less manual effort, and a stronger client value proposition.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="value-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-kicker">How I work</div>
+          <h2 id="value-title">Low supervision. High ownership. Clear outcomes.</h2>
+        </div>
+
+        <div class="work-grid">
+          <article class="card reveal">
+            <div class="card-number">A</div>
+            <h3>I create momentum</h3>
+            <p>When a task is unclear or a project is stuck, I identify the actual bottleneck, make the next decision, and move the work toward a concrete outcome.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-number">B</div>
+            <h3>I think beyond my ticket</h3>
+            <p>Once assigned work is complete, I look for reliability gaps, wasted effort, missing product opportunities, and anything else that can strengthen the company.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-number">C</div>
+            <h3>I adapt fast</h3>
+            <p>I moved from web development to fine-tuning, RAG, AI product engineering, architecture, leadership, and client-facing delivery as the business required.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-number">D</div>
+            <h3>I stay useful under pressure</h3>
+            <p>My team calls me the “fire extinguisher” because high-stakes client calls, deadlines, and production problems are situations where I stay calm and take responsibility.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="quote-title">
+      <div class="container">
+        <div class="quote reveal">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote id="quote-title">I am most valuable where a company needs someone who can understand the problem, design the system, build the product, communicate with stakeholders, and own the result.</blockquote>
+          <cite>Mohammed Faizan — Full-Stack AI Engineer</cite>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="section-kicker">Let’s build something valuable</div>
+          <h2 id="contact-title">Need an engineer who can own more than code?</h2>
+          <p>I am exploring full-stack, AI engineering, founding engineer, and AI product builder roles with companies that value ownership, adaptability, and end-to-end execution.</p>
+          <div class="hero-actions" style="justify-content: center;">
+            <a class="button button-primary" href="mailto:mohdfaizanashfaq@gmail.com?subject=Opportunity%20for%20Mohammed%20Faizan">Email me</a>
+            <a class="button button-secondary" href="https://www.linkedin.com/in/mohdfaizanashfaq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="button button-secondary" href="tel:+917498478741">Call</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Mohammed Faizan</span>
+      <div class="socials">
+        <a href="mailto:mohdfaizanashfaq@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/mohdfaizanashfaq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/iamrealfaizan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://knacktor.vercel.app/" target="_blank" rel="noopener noreferrer">Knacktor</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>

@@ -101,6 +101,7 @@ function HeatmapGrid({
   toneFor,
   textColor,
   autoScroll = false,
+  activityNoun = "contributions",
 }: {
   total: number;
   weeks: HeatmapDay[][];
@@ -108,6 +109,7 @@ function HeatmapGrid({
   toneFor: (count: number, maxCount: number) => string;
   textColor: string;
   autoScroll?: boolean;
+  activityNoun?: "contributions" | "submissions";
 }) {
   const allDays = weeks.flat();
   const maxCount = allDays.reduce(
@@ -160,12 +162,12 @@ function HeatmapGrid({
                   title={
                     isPlaceholderDay(day.date)
                       ? undefined
-                      : `${day.contributionCount} contributions on ${day.date}`
+                      : `${day.contributionCount} ${activityNoun} on ${day.date}`
                   }
                   aria-label={
                     isPlaceholderDay(day.date)
                       ? undefined
-                      : `${day.contributionCount} contributions on ${day.date}`
+                      : `${day.contributionCount} ${activityNoun} on ${day.date}`
                   }
                 />
               ))}
@@ -191,7 +193,7 @@ function HeatmapGrid({
       className="text-[1.35rem] leading-none sm:text-[1.5rem] md:text-[1.75rem]"
       style={{ color: textColor }}
     >
-      <span className="font-semibold">{total}</span> contributions in the last
+      <span className="font-semibold">{total}</span> {activityNoun} in the last
       year
     </p>
   );
@@ -213,7 +215,7 @@ function HeatmapGrid({
   );
 }
 
-export async function GitHubContributionsSection() {
+export async function GitHubContributionsSection({ id }: { id?: string } = {}) {
   const githubUsername = getGitHubUsername(contactLinks.github);
   const leetCodeUsername = getLeetCodeUsername(contactLinks.leetcode);
   const github = await getGitHubContributionCalendar(githubUsername);
@@ -233,7 +235,7 @@ export async function GitHubContributionsSection() {
   const leetCodeMonthLabels = getMonthLabels(leetCodeWeeks);
 
   return (
-    <section className="bg-[#FAFAF8] py-20 md:py-28">
+    <section id={id} className="bg-[#FAFAF8] py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <SectionHeading
           eyebrow="ACTIVITY SIGNAL"
@@ -310,6 +312,7 @@ export async function GitHubContributionsSection() {
                 toneFor={getLeetCodeTone}
                 textColor="#2D1A0E"
                 autoScroll
+                activityNoun="submissions"
               />
             ) : (
               <div className="text-sm text-[#2D1A0E]/72">

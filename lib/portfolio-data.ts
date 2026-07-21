@@ -81,15 +81,16 @@ export const metrics: Metric[] = [
 export const allProjects: PortfolioProject[] = [
   {
     title: "ResumePros AI",
-    roleOrType: "Product Engineer",
+    roleOrType: "Founder & Full-Stack AI Engineer",
     summary:
-      "Built and shipped a production AI product for resume optimization with structured scoring, extraction, and rewriting workflows.",
+      "A solo-built, live AI SaaS that turns a generic resume into a job-specific, ATS-ready one through analysis and truth-preserving optimization.",
     highlights: [
-      "Built extraction, analysis, and generation loops around LLM workflows",
-      "Improved output consistency with deterministic evaluation beside model output",
-      "Owned the full stack from product idea to production iteration",
+      "Architected a multi-stage LLM workflow (extraction, deterministic scoring, gap analysis, optimization) instead of one black-box prompt",
+      "Prevented hallucinated experience with an evidence questionnaire and coverage checks, plus prompt-injection boundaries around untrusted input",
+      "Instrumented an LLM eval harness and AI observability, cutting spend with input fingerprinting and cached regeneration",
+      "Shipped the full SaaS solo: auth, Stripe billing, admin dashboard, and Playwright PDF export",
     ],
-    stack: ["Next.js", "Node.js", "MongoDB", "OpenAI APIs"],
+    stack: ["Next.js", "MongoDB", "NextAuth", "Stripe", "Playwright"],
     featured: true,
   },
   {
@@ -109,9 +110,9 @@ export const allProjects: PortfolioProject[] = [
     title: "Product Analytics Dashboard",
     roleOrType: "Product Analytics Builder",
     summary:
-      "Created a KPI dashboard that consolidated SaaS metrics for faster product decisions and tighter operating rhythm.",
+      "Created a KPI dashboard that consolidated 8+ SaaS metrics for faster product decisions and tighter operating rhythm.",
     highlights: [
-      "Reduced manual KPI tracking with one consolidated decision surface",
+      "Reduced manual KPI tracking by consolidating 8+ metrics into one decision surface",
       "Brought funnel, cohort, and real-time monitoring into one workflow",
       "Supported better product decisions with clearer operating visibility",
     ],
@@ -220,14 +221,14 @@ export const experienceTimeline: ExperienceEntry[] = [
 export const certifications: CertificationEntry[] = [
   {
     title: "Generative AI Leader",
-    issuer: "Google Cloud -  Professional Certificate",
+    issuer: "Google Cloud - Professional Certificate",
     date: "Apr 2026",
     credentialHref: "https://coursera.org/share/c0fdfbd2051e0b3f7db881aebfd98d97",
   },
   {
     title: "Google Prompting Essentials",
     issuer: "Google - Specialization",
-    date: "Apr 2026",
+    date: "Mar 2026",
     credentialHref: "https://coursera.org/share/0befeac3b2b918a0134b1768537c4332",
   },
   {

@@ -94,9 +94,9 @@ export default function PitchDeckPage() {
               </h1>
 
               <p className="mt-7 max-w-[43rem] text-base leading-relaxed text-[#2D1A0E]/78 sm:text-lg animate-in fade-in slide-in-from-bottom-5 duration-700 [animation-delay:120ms] [animation-fill-mode:both] motion-reduce:animate-none">
-                I turn ambiguous problems into production-ready products and
-                take ownership from client requirements and architecture to
-                implementation, deployment, and delivery.
+                I have solo-built and launched two live AI SaaS products, and I
+                turn ambiguous problems into production-ready systems, owning
+                them from requirements and architecture to deployment.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row animate-in fade-in slide-in-from-bottom-5 duration-700 [animation-delay:220ms] [animation-fill-mode:both] motion-reduce:animate-none">

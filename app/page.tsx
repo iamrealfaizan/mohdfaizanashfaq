@@ -70,8 +70,9 @@ export default function Home() {
               </div>
 
               <p className="mt-5 max-w-[33rem] text-[15px] leading-relaxed text-[#2D1A0E]/80 md:text-lg animate-in fade-in slide-in-from-bottom-6 duration-700 [animation-delay:220ms] [animation-fill-mode:both] motion-reduce:animate-none">
-                I help teams turn ideas into scalable AI and Web Solutions that
-                save time, cut costs, and create measurable impact.
+                I have solo-built and launched two live AI SaaS products, and I
+                help teams turn ideas into scalable AI and web systems that save
+                time, cut costs, and create measurable impact.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row animate-in fade-in slide-in-from-bottom-6 duration-700 [animation-delay:320ms] [animation-fill-mode:both] motion-reduce:animate-none">
@@ -155,7 +156,7 @@ export default function Home() {
               95% FASTER PROCESSING AND 80% STRONGER DATA ACCESSIBILITY
             </p>
             <p className="font-heading text-[13px] font-bold uppercase tracking-[0.22em]">
-              RECRUITER-READY, CLIENT-READY, EXECUTION-FIRST
+              SOLO-BUILT AND LAUNCHED TWO LIVE AI SAAS PRODUCTS
             </p>
           </div>
         </section>
@@ -250,12 +251,12 @@ export default function Home() {
               {[
                 "LLM SYSTEMS",
                 "RAG PIPELINES",
+                "LLM EVALS",
+                "AI OBSERVABILITY",
+                "AI AGENTS",
+                "LANGCHAIN",
+                "VECTOR DB",
                 "FULL-STACK APPS",
-                "OCR + VISION",
-                "AUTOMATION",
-                "SCALABLE DELIVERY",
-                "NEXT.JS",
-                "PYTHON",
               ].map((skill) => (
                 <div
                   key={skill}

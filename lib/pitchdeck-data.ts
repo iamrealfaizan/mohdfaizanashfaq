@@ -67,6 +67,11 @@ export const pitchDeckNavLinks = [
 
 export const pitchDeckMetrics: PitchDeckMetric[] = [
   {
+    value: "2",
+    label: "Live AI SaaS products",
+    context: "Knacktor and ResumePros AI, solo-built and launched end to end.",
+  },
+  {
     value: "~95%",
     label: "Less processing time",
     context: "LLM-powered document workflows reduced work from hours to minutes.",
@@ -80,11 +85,6 @@ export const pitchDeckMetrics: PitchDeckMetric[] = [
     value: "5",
     label: "AI engineers led",
     context: "Architecture guidance, design reviews, mentoring, and delivery unblocking.",
-  },
-  {
-    value: "20 / ~100",
-    label: "Pilot users / problems",
-    context: "Early validation and growing content coverage for Knacktor.",
   },
 ];
 
@@ -172,17 +172,17 @@ export const pitchDeckCaseStudies: PitchDeckCaseStudy[] = [
     linkLabel: "Explore Knacktor",
   },
   {
-    title: "Resume optimization platform",
-    type: "CONFIDENTIAL CLIENT PRODUCT",
+    title: "ResumePros AI",
+    type: "PERSONAL ZERO-TO-ONE PRODUCT",
     summary:
-      "An AI SaaS workflow that analyzes a generic resume against a job description and produces a truthful, targeted result.",
+      "A solo-built, live AI SaaS that turns a generic resume into a job-specific, ATS-ready one through analysis and truth-preserving optimization.",
     proof: [
-      "Designed a staged workflow for extraction, scoring, gap analysis, and optimization",
+      "Designed a multi-stage workflow for extraction, deterministic scoring, gap analysis, and optimization",
       "Paired LLM extraction with deterministic scoring and evidence coverage checks",
-      "Added prompt-injection boundaries, evaluation, observability, and cost controls",
-      "Delivered authentication, billing, admin workflows, and PDF export",
+      "Added prompt-injection boundaries, an eval harness, observability, and cost controls",
+      "Shipped the full SaaS solo: authentication, Stripe billing, admin workflows, and PDF export",
     ],
-    stack: ["Next.js", "MongoDB", "OpenAI APIs", "Stripe", "Playwright"],
+    stack: ["Next.js", "MongoDB", "NextAuth", "Stripe", "Playwright"],
     icon: BriefcaseBusiness,
     linkLabel: "Private demo on request",
     confidential: true,
